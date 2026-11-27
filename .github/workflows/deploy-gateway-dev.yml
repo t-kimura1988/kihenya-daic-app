@@ -1,0 +1,21 @@
+name: Trigger gateway deploy (dev)
+
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch deploy-dev to kihenya-gateway
+        env:
+          GH_TOKEN: ${{ secrets.GATEWAY_DISPATCH_TOKEN }}
+        run: |
+          gh api repos/t-kimura1988/kihenya-gateway/dispatches \
+            -f event_type=deploy-dev \
+            -f "client_payload[repository]=${{ github.repository }}" \
+            -f "client_payload[sha]=${{ github.sha }}"

@@ -33,13 +33,9 @@ func init() {
 	time.Local = loc
 }
 
-// Register migrates, connects to DB, and mounts Daic Connect handlers on mux.
+// Register connects to DB and mounts Daic Connect handlers on mux.
 // Caller must invoke the returned cleanup when shutting down.
 func Register(mux *http.ServeMux) (cleanup func() error, err error) {
-	if err := RunMigrations(); err != nil {
-		return nil, fmt.Errorf("daic migrations: %w", err)
-	}
-
 	if err := InitDB(); err != nil {
 		return nil, fmt.Errorf("daic init db: %w", err)
 	}

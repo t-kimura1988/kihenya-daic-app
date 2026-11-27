@@ -48,7 +48,7 @@ func buildConnStr() (string, error) {
 		rdbName = "k_daic_db"
 	}
 
-	return fmt.Sprintf("postgresql://%s:%s@%s:%s/%s?sslmode=disable",
+	return fmt.Sprintf("postgresql://%s:%s@%s:%s/%s",
 		rdbUser, rdbPassword, rdbHost, rdbPort, rdbName,
 	), nil
 }
