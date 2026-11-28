@@ -1,0 +1,21 @@
+name: Trigger gateway deploy (prd)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      # The gateway's default branch is develop, so repository_dispatch cannot reach the main-only prd job.
+      - name: Run kihenya-gateway prd deploy on main
+        env:
+          GH_TOKEN: ${{ secrets.GATEWAY_DISPATCH_TOKEN }}
+        run: |
+          gh workflow run deploy-cloud-run-prd.yml \
+            -R t-kimura1988/kihenya-gateway \
+            --ref main
